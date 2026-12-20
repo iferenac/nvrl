@@ -1,5 +1,6 @@
 
 js const LEAGUE = { name: "New Velocity Racing League", shortName: "NVRL", season: "Season 1", intro: "Weekly competitive sim racing for drivers who live for clean overtakes and hard fought podiums.", joinText: "Want a seat on the grid? Join our Discord, attend a practice session and apply for a spot. All skill levels are welcome, but clean racing is a must.", discord: "https://discord.gg/ph33JhC3Z", raceDay: "Sundays", raceTime: "20:00 UTC",
+
 drivers: [
   { name: "NVR_Maverick",     team: "NVR" },
   { name: "SCR Asgard",       team: "SCR" },
@@ -13,6 +14,7 @@ drivers: [
   { name: "SHREDDA84",        team: "Independent" },
   { name: "UNKNOWN DRIVER",   team: "Independent" }
 ],
+
 races: [
   {
     track: "Circuit Gilles-Villeneuve", short: "Canada", country: "Canada",
