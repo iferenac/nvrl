@@ -16,7 +16,7 @@ drivers: [
 races: [
   {
     track: "Circuit Gilles-Villeneuve", short: "Canada", country: "Canada",
-    laps: 0, conditions: "Dry", date: "2026-12-18",
+    laps: 29, conditions: "Dry", date: "2026-12-18",
     results: [
       ["NVR_Maverick",    "-", "1:36.809", "47:40.818"],
       ["SCR Asgard",      "-", "1:36.609", "+6.701"],
