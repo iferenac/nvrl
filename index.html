@@ -1,281 +1,200 @@
-<html lang="en"><head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NVRL | New Velocity Racing League</title>
+<div id="nvrl">
 <style>
-:root{--bg:#000;--panel:#0e0e0e;--panel2:#181818;--text:#f2f2f2;--muted:#9a9a9a;--line:#262626;--accent:#fff;--on-accent:#000}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--text);max-width:1200px;margin:0 auto}
-.nav{display:flex;align-items:center;gap:24px;padding:12px 5%;background:var(--panel);border-bottom:1px solid var(--line);font-size:13px;text-transform:uppercase;letter-spacing:2px;flex-wrap:wrap}
-.brand{margin-right:auto;display:flex;align-items:center}
-.brand img{height:36px;width:auto;display:block}
-.nav a{color:#b8b8b8;text-decoration:none}
-.nav a:hover{color:#fff}
-.nav a.discord{background:#5865f2;color:#fff;padding:10px 18px;border-radius:4px;font-weight:bold}
-.nav a.discord:hover{background:#4752c4}
-.hero{padding:80px 5%;background:linear-gradient(120deg,#000 0%,#0b0b0b 55%,#2b2b2b 150%);border-bottom:4px solid var(--accent)}
-.tag{letter-spacing:6px;font-size:13px;font-weight:bold;text-transform:uppercase}
-.hero h1{font-size:clamp(36px,8vw,64px);margin:14px 0;text-transform:uppercase;font-style:italic;letter-spacing:2px}
-.hero p{max-width:600px;color:#bdbdbd;font-size:17px;line-height:1.5}
-.stats{display:flex;gap:30px;margin-top:28px;flex-wrap:wrap}
-.stat{border-left:3px solid var(--accent);padding-left:12px}
-.stat b{display:block;font-size:26px}
-.stat span{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
-.btn{display:inline-block;margin-top:28px;background:#5865f2;color:#fff;text-decoration:none;padding:14px 28px;border-radius:4px;font-weight:bold;text-transform:uppercase;letter-spacing:1px;font-size:14px}
-.btn:hover{background:#4752c4}
-section{padding:50px 5%}
-h2{font-size:clamp(22px,4vw,30px);text-transform:uppercase;font-style:italic;margin-bottom:22px}
-h2 span{color:var(--muted)}
-.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:6px}
-table{width:100%;border-collapse:collapse;background:var(--panel);min-width:560px}
-th{background:var(--panel2);text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);padding:12px 14px;white-space:nowrap}
-td{padding:11px 14px;border-top:1px solid var(--line);font-size:14px;white-space:nowrap}
-tr:hover td{background:#151515}
-.r{text-align:right}
-td.pos{font-weight:bold;width:50px}
-.gold td.pos{color:#ffd700}.silver td.pos{color:#c0c0c0}.bronze td.pos{color:#cd7f32}
-td.pts{font-weight:bold;text-align:right}
-.badge{font-size:10px;padding:2px 5px;border-radius:3px;margin-left:6px;font-weight:bold}
-.badge.pole{background:#fff;color:#000}
-.badge.fl{background:#a855f7;color:#fff}
-td.best{color:#d8b4fe;font-weight:bold}
-.tablist{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
-.tablist button{padding:10px 18px;background:var(--panel2);border:0;border-radius:4px;cursor:pointer;font-size:13px;font-weight:bold;text-transform:uppercase;letter-spacing:1px;color:#b8b8b8}
-.tablist button:hover{background:#2a2a2a}
-.tablist button.active{background:var(--accent);color:var(--on-accent)}
-.meta{color:var(--muted);font-size:13px;margin:4px 0 14px}
-.chips{display:flex;gap:12px;margin-bottom:16px;flex-wrap:wrap}
-.chip{background:var(--panel2);border-left:3px solid #fff;padding:10px 16px;font-size:13px;border-radius:3px;color:#cfcfcf}
-.chip b{color:#fff}
-.chip.fl{border-left-color:#a855f7}
-.cal{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.round{background:var(--panel);border-radius:6px;padding:18px;border-top:3px solid #fff}
-.round.done{border-top-color:#3a3a3a;opacity:.65}
-.round .rd{font-size:11px;letter-spacing:2px;text-transform:uppercase;font-weight:bold}
-.round.done .rd{color:var(--muted)}
-.round .date{font-size:26px;font-weight:bold;margin:8px 0 2px}
-.round .mon{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:12px}
-.round .trk{font-size:15px;font-weight:bold}
-.round .det{font-size:12px;color:var(--muted);margin-top:4px;line-height:1.5}
-.status{display:inline-block;margin-top:12px;font-size:11px;padding:4px 8px;border-radius:3px;background:var(--panel2);color:#b8b8b8;text-transform:uppercase;letter-spacing:1px}
-.status.next{background:#fff;color:#000;font-weight:bold}
-.join{background:var(--panel)}
-.join p{color:#bdbdbd;font-size:16px;line-height:1.6;max-width:640px}
-.footer{padding:30px 5%;background:var(--panel);color:#7a7a7a;font-size:13px;text-align:center;border-top:1px solid var(--line)}
-@media (max-width:900px){.cal{grid-template-columns:repeat(2,1fr)}}
-@media (max-width:600px){
-  .nav{gap:14px;font-size:12px;letter-spacing:1px;justify-content:center}
-  .brand{margin-right:0;width:100%;justify-content:center}
-  .hero{padding:50px 5%}
-  section{padding:36px 5%}
-  .cal{grid-template-columns:1fr}
-  .stats{gap:18px}
-  .btn{display:block;text-align:center}
-}
+#nvrl{--gold:#b89e5a;--panel:#0e0e0e;--panel2:#181818;--muted:#9a9a9a;--line:#262626;background:#000;color:#f2f2f2;font-family:Arial,Helvetica,sans-serif;max-width:1200p x;margin:0 auto}
+#nvrl *{box-sizing:border-box}
+#nvrl .hero{padding:50px 5%;background:linear-gradient(120deg,#000 0%,#0b0b0b 55%,#2b2b2b 150%);border-bottom:4px solid var(--gold)}
+#nvrl .tag{letter-spacing:5px;font-size:12px;font-weight:bold;text-transform:uppercase;color:var(--gold)}
+#nvrl h1{font-size:clamp(34px,8vw,60px);margin:12px 0;text-transform:uppercase;font-style:italic}
+#nvrl .hero p{max-width:600px;color:#bdbdbd;font-size:16px;line-height:1.5}
+#nvrl .stats{display:flex;gap:26px;margin-top:22px;flex-wrap:wrap}
+#nvrl .stat{border-left:3px solid var(--gold);padding-left:12px}
+#nvrl .stat b{display:block;font-size:24px}
+#nvrl .stat span{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
+#nvrl .btn{display:inline-block;margin-top:24px;background:#5865f2;color:#fff;text-decoration:none;padding:13px 26px;border-radius:4px;font-weight:bold;text-transform:uppercase;letter-spacing:1px;font-size:14px}
+#nvrl .btn:hover{background:#4752c4}
+#nvrl section{padding:40px 5%}
+#nvrl h2{font-size:clamp(22px,4vw,28px);text-transform:uppercase;font-style:italic;margin:0 0 20px}
+#nvrl h2 span{color:var(--gold)}
+#nvrl h3{margin:0}
+#nvrl .scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+#nvrl table{width:100%;border-collapse:collapse;background:var(--panel);min-width:560px}
+#nvrl th{background:var(--panel2);text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:1px;color:var(--gold);padding:12px 14px;white-space:nowrap}
+#nvrl td{padding:11px 14px;border-top:1px solid var(--line);font-size:14px;white-space:nowrap}
+#nvrl tr:hover td{background:#151515}
+#nvrl .r{text-align:right}
+#nvrl td.pos{font-weight:bold;width:50px}
+#nvrl .gold td.pos{color:#ffd700}#nvrl .silver td.pos{color:#c0c0c0}#nvrl .bronze td.pos{color:#cd7f32}
+#nvrl td.pts{font-weight:bold;text-align:right}
+#nvrl .badge{font-size:10px;padding:2px 5px;border-radius:3px;margin-left:6px;font-weight:bold}
+#nvrl .badge.pole{background:var(--gold);color:#000}
+#nvrl .badge.fl{background:#a855f7;color:#fff}
+#nvrl td.best{color:#d8b4fe;font-weight:bold}
+#nvrl .tablist{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+#nvrl .tablist button{padding:10px 16px;background:var(--panel2);border:0;border-radius:4px;cursor:pointer;font-size:13px;font-weight:bold;text-transform:uppercase;letter-spacing:1px;color:#b8b8b8}
+#nvrl .tablist button:hover{background:#2a2a2a}
+#nvrl .tablist button.active{background:var(--gold);color:#000}
+#nvrl .meta{color:var(--muted);font-size:13px;margin:4px 0 14px}
+#nvrl .chips{display:flex;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+#nvrl .chip{background:var(--panel2);border-left:3px solid var(--gold);padding:10px 16px;font-size:13px;border-radius:3px;color:#cfcfcf}
+#nvrl .chip.fl{border-left-color:#a855f7}
+#nvrl .cal{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+#nvrl .round{background:var(--panel);border-radius:6px;padding:16px;border-top:3px solid var(--gold)}
+#nvrl .round.done{border-top-color:#3a3a3a;opacity:.65}
+#nvrl .rd{font-size:11px;letter-spacing:2px;text-transform:uppercase;font-weight:bold;color:var(--gold)}
+#nvrl .round.done .rd{color:var(--muted)}
+#nvrl .date{font-size:26px;font-weight:bold;margin:8px 0 2px}
+#nvrl .mon{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:10px}
+#nvrl .trk{font-size:15px;font-weight:bold}
+#nvrl .det{font-size:12px;color:var(--muted);margin-top:4px;line-height:1.5}
+#nvrl .status{display:inline-block;margin-top:10px;font-size:11px;padding:4px 8px;border-radius:3px;background:var(--panel2);color:#b8b8b8;text-transform:uppercase;letter-spacing:1px}
+#nvrl .status.next{background:var(--gold);color:#000;font-weight:bold}
+#nvrl .join{background:var(--panel)}
+#nvrl .join p{color:#bdbdbd;line-height:1.6;max-width:640px;margin:0}
+#nvrl .footer{padding:24px 5%;background:var(--panel);color:#7a7a7a;font-size:13px;text-align:center;border-top:1px solid var(--line)}
+@media(max-width:900px){#nvrl .cal{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){#nvrl .cal{grid-template-columns:1fr}#nvrl .btn{display:block;text-align:center}}
 </style>
-</head>
-<body>
 
-<nav class="nav">
-  <a class="brand" href="#top"><img src="logo.png" alt="NVRL logo"></a>
-  <a href="#standings">Standings</a>
-  <a href="#calendar">Calendar</a>
-  <a href="#results">Results</a>
-  <a class="discord" id="navDiscord" href="#">Join Discord</a>
-</nav>
-
-<header class="hero" id="top">
-  <div class="tag" id="tag"></div>
-  <h1 id="title"></h1>
-  <p id="intro"></p>
-  <div class="stats" id="stats"></div>
-  <a class="btn" id="heroDiscord" href="#">Join our Discord</a>
+<header class="hero">
+  <div class="tag" id="nvTag"></div>
+  <h1 id="nvTitle"></h1>
+  <p id="nvIntro"></p>
+  <div class="stats" id="nvStats"></div>
+  <a class="btn" id="nvD1" href="#">Join our Discord</a>
 </header>
+<section><h2>Season <span>Standings</span></h2><div class="scroll"><table id="nvStand"></table></div></section>
+<section><h2>Season <span>Calendar</span></h2><div class="cal" id="nvCal"></div></section>
+<section><h2>Race <span>Results</span></h2><div class="tablist" id="nvTabs"></div><div id="nvPanel"></div></section>
+<section class="join"><h2>Join the <span>Grid</span></h2><p id="nvJoin"></p><a class="btn" id="nvD2" href="#">Join our Discord</a></section>
+<div class="footer" id="nvFoot"></div>
 
-<section id="standings">
-  <h2 id="standings-title">Championship <span>Standings</span></h2>
-  <div class="scroll"><table id="standingsTable"></table></div>
-</section>
-
-<section id="calendar">
-  <h2 id="calendar-title">Season <span>Calendar</span></h2>
-  <div class="cal" id="cal"></div>
-</section>
-
-<section id="results">
-  <h2 id="results-title">Race <span>Results</span></h2>
-  <div class="tablist" id="tabs"></div>
-  <div id="panel"></div>
-</section>
-
-<section class="join" id="join">
-  <h2 id="join-title">Join the <span>Grid</span></h2>
-  <p id="join-text"></p>
-  <a class="btn" id="joinDiscord" href="#">Join our Discord</a>
-</section>
-
-<div class="footer" id="footer"></div>
-
-<script src="data.js"></script>
 <script>
-(function () {
-  var L = LEAGUE;
-  var MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
-  function $(id) { return document.getElementById(id); }
-  function el(tag, cls, text) {
-    var e = document.createElement(tag);
-    if (cls) e.className = cls;
-    if (text !== undefined) e.textContent = text;
-    return e;
-  }
-  function toSec(t) {
-    var p = String(t).split(":");
-    return p.length === 2 ? parseInt(p[0], 10) * 60 + parseFloat(p[1]) : parseFloat(t);
-  }
-  function rowClass(i) { return i === 0 ? "gold" : i === 1 ? "silver" : i === 2 ? "bronze" : ""; }
+(function(){
+/* ============ EDIT THIS AREA ============ */
+var L = {
+  name: "New Velocity Racing League", shortName: "NVRL", season: "Test Season",
+  intro: "Weekly competitive sim racing for drivers who live for clean overtakes and hard fought podiums.",
+  joinText: "Want a seat on the grid? Join our Discord, attend a practice session and apply for a spot. All skill levels are welcome, but clean racing is a must.",
+  discord: "https://discord.gg/ph33JhC3Z",
+  raceDay: "Test Night", raceTime: "TBD",
+  points: [25,18,15,12,10,8,6,4,2,1],
+  fastestLapPoint: 1,
+  /* Optional: list drivers to set their team. Anyone not listed is added automatically with no team. */
+  drivers: [
+    /* {name:"NVR_Maverick",team:"NVR"}, */
+  ],
+  /* result rows: [driver, grid position or "-", fastest lap, race time or gap] in finishing order.
+     Optional on a race: pole:"DriverName" if the grid isn't shown. */
+  races: [
+    {track:"Autumn Ring",short:"Autumn Ring",country:"Japan",laps:7,conditions:"",date:"2026-12-20",
+ results:[
+  ["Shred","-","1:20.281","9:31.042"],
+  ["NVR_CrowAtian","-","1:20.404","+02.465"],
+  ["SimEon 17","-","1:20.082","+03.272"],
+  ["NVR_Hot_Ayer","-","1:20.677","+07.336"],
+  ["Florinoda","-","1:20.689","+08.754"],
+  ["NVR_Maverick","-","1:21.160","+10.067"],
+  ["ADR_XPATRIOT","-","1:21.603","+16.735"],
+  ["NVR_360Christy","-","1:21.487","+23.973"],
+  ["NVR_BUD","-","1:23.357","+32.405"],
+  ["Nvr_SlowK67","-","1:26.396","+59.312"]
+ ]},
+    {track:"Test Race 2",short:"R2",country:"TBD",laps:0,conditions:"",date:"2026-12-20"},
+    {track:"Watkins Glen",short:"R3",country:"TBD",laps:0,conditions:"",date:"2026-12-20"},
+    {track:"SUGO",short:"R4",country:"Japan",laps:7,conditions:"",date:"2026-12-20"}
+  ]
+};
+/* ============ END EDIT AREA ============ */
 
-  var teamOf = {};
-  L.drivers.forEach(function (d) { teamOf[d.name] = d.team; });
+var M=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+function $(i){return document.getElementById(i)}
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e}
+function sec(t){var p=String(t).split(":");return p.length===2?parseInt(p[0],10)*60+parseFloat(p[1]):parseFloat(t)}
+function rc(i){return i===0?"gold":i===1?"silver":i===2?"bronze":""}
+var teamOf={},T={};
+function ensure(n){if(!T[n]){T[n]={name:n,team:teamOf[n]||"-",pts:0,wins:0,poles:0,fl:0}}return T[n]}
+L.drivers.forEach(function(d){teamOf[d.name]=d.team;ensure(d.name)});
+var done=[];
+L.races.forEach(function(r){
+  r.finished=!!(r.results&&r.results.length);
+  if(r.finished){r.pole=r.pole||null;r.fl=null;
+    r.results.forEach(function(x){
+      ensure(x[0]);
+      if(x[1]===1)r.pole=x[0];
+      var s=sec(x[2]);
+      if(!isNaN(s)&&(!r.fl||s<r.fl.sec))r.fl={driver:x[0],time:x[2],sec:s};
+    });done.push(r);}
+});
+done.forEach(function(r){
+  r.results.forEach(function(x,i){var t=T[x[0]];t.pts+=L.points[i]||0;if(i===0)t.wins++});
+  if(r.pole&&T[r.pole])T[r.pole].poles++;
+  if(r.fl){T[r.fl.driver].fl++;T[r.fl.driver].pts+=L.fastestLapPoint||0}
+});
+var tab=Object.keys(T).map(function(k){return T[k]});
+tab.sort(function(a,b){return b.pts-a.pts||b.wins-a.wins||a.name.localeCompare(b.name)});
 
-  // Work out pole and fastest lap for each finished race
-  var done = [];
-  L.races.forEach(function (race) {
-    race.finished = !!(race.results && race.results.length);
-    if (race.finished) {
-      race.pole = null; race.fl = null;
-      race.results.forEach(function (r) {
-        if (r[1] === 1) race.pole = r[0];
-        var s = toSec(r[2]);
-        if (!isNaN(s) && (!race.fl || s < race.fl.sec)) race.fl = { driver: r[0], time: r[2], sec: s };
-      });
-      done.push(race);
-    }
-  });
+$("nvTag").textContent=L.name+" · "+L.season;
+$("nvTitle").textContent=L.shortName;
+$("nvIntro").textContent=L.intro;
+$("nvJoin").textContent=L.joinText;
+$("nvFoot").textContent="© "+new Date().getFullYear()+" "+L.name+" ("+L.shortName+")";
+$("nvD1").href=L.discord;$("nvD2").href=L.discord;
+[[tab.length,"Drivers"],[done.length+" / "+L.races.length,"Rounds Complete"],[L.raceDay,L.raceTime]].forEach(function(s){
+  var d=el("div","stat");d.appendChild(el("b","",s[0]));d.appendChild(el("span","",s[1]));$("nvStats").appendChild(d)});
 
-  // Standings
-  var totals = {};
-  L.drivers.forEach(function (d) { totals[d.name] = { name: d.name, team: d.team, pts: 0, wins: 0, poles: 0, fl: 0 }; });
-  done.forEach(function (race) {
-    race.results.forEach(function (r, i) {
-      var t = totals[r[0]];
-      if (!t) return;
-      t.pts += L.points[i] || 0;
-      if (i === 0) t.wins++;
-    });
-    if (race.pole && totals[race.pole]) totals[race.pole].poles++;
-    if (race.fl && totals[race.fl.driver]) {
-      totals[race.fl.driver].fl++;
-      totals[race.fl.driver].pts += L.fastestLapPoint || 0;
-    }
-  });
-  var table = Object.keys(totals).map(function (k) { return totals[k]; });
-  table.sort(function (a, b) { return b.pts - a.pts || b.wins - a.wins || a.name.localeCompare(b.name); });
+var st=$("nvStand"),h=el("tr");
+["Pos","Driver","Team","Wins","Poles","Fastest Laps"].forEach(function(x){h.appendChild(el("th","",x))});
+h.appendChild(el("th","r","Points"));st.appendChild(h);
+if(!tab.length){var e=el("tr"),c0=el("td","","Standings will appear after the first race.");c0.colSpan=7;e.appendChild(c0);st.appendChild(e)}
+tab.forEach(function(t,i){
+  var tr=el("tr",rc(i));
+  tr.appendChild(el("td","pos",i+1));tr.appendChild(el("td","",t.name));tr.appendChild(el("td","",t.team));
+  tr.appendChild(el("td","",t.wins));tr.appendChild(el("td","",t.poles));tr.appendChild(el("td","",t.fl));
+  tr.appendChild(el("td","pts",t.pts));st.appendChild(tr)});
 
-  // Header and links
-  document.title = L.shortName + " | " + L.name;
-  $("tag").textContent = L.name + " · " + L.season;
-  $("title").textContent = L.shortName;
-  $("intro").textContent = L.intro;
-  $("join-text").textContent = L.joinText;
-  $("footer").textContent = "© " + new Date().getFullYear() + " " + L.name + " (" + L.shortName + ")";
-  ["navDiscord", "heroDiscord", "joinDiscord"].forEach(function (id) { $(id).href = L.discord; });
+var next=false;
+L.races.forEach(function(r,i){
+  var p=r.date.split("-"),c=el("div","round"+(r.finished?" done":""));
+  c.appendChild(el("div","rd","Round "+(i+1)));
+  c.appendChild(el("div","date",p[2]));
+  c.appendChild(el("div","mon",M[parseInt(p[1],10)-1]+" "+p[0]));
+  c.appendChild(el("div","trk",r.track));
+  c.appendChild(el("div","det",r.country+(r.laps?" · "+r.laps+" laps":"")+(r.finished?"":" · "+L.raceTime)));
+  var lab="Upcoming",cl="status";
+  if(r.finished)lab="Completed";else if(!next){lab="Next race";cl="status next";next=true}
+  c.appendChild(el("span",cl,lab));$("nvCal").appendChild(c)});
 
-  var stats = [[L.drivers.length, "Drivers"], [done.length + " / " + L.races.length, "Rounds Complete"], [L.raceDay, L.raceTime]];
-  stats.forEach(function (s) {
-    var d = el("div", "stat"); d.appendChild(el("b", "", s[0])); d.appendChild(el("span", "", s[1]));
-    $("stats").appendChild(d);
-  });
+function show(r,idx){
+  var P=$("nvPanel");P.textContent="";
+  P.appendChild(el("h3","","Round "+(idx+1)+" · "+r.track));
+  P.appendChild(el("p","meta",r.country+(r.laps?" · "+r.laps+" laps":"")+(r.conditions?" · "+r.conditions:"")));
+  var ch=el("div","chips");
+  if(r.pole)ch.appendChild(el("span","chip","Pole: "+r.pole));
+  if(r.fl)ch.appendChild(el("span","chip fl","Fastest lap: "+r.fl.driver+" · "+r.fl.time));
+  P.appendChild(ch);
+  var w=el("div","scroll"),t=el("table"),hh=el("tr");
+  ["Pos","Driver","Team","Grid","Fastest Lap","Time / Gap"].forEach(function(x){hh.appendChild(el("th","",x))});
+  hh.appendChild(el("th","r","Pts"));t.appendChild(hh);
+  r.results.forEach(function(x,i){
+    var tr=el("tr",rc(i));
+    tr.appendChild(el("td","pos",i+1));tr.appendChild(el("td","",x[0]));tr.appendChild(el("td","",T[x[0]].team));
+    var g=el("td","",x[1]);
+    if(x[1]===1||r.pole===x[0])g.appendChild(el("span","badge pole","POLE"));
+    tr.appendChild(g);
+    var isFl=r.fl&&r.fl.driver===x[0],f=el("td",isFl?"best":"",x[2]||"-");
+    if(isFl)f.appendChild(el("span","badge fl","FL"));tr.appendChild(f);
+    tr.appendChild(el("td","",x[3]));
+    tr.appendChild(el("td","pts",(L.points[i]||0)+(isFl?(L.fastestLapPoint||0):0)));
+    t.appendChild(tr)});
+  w.appendChild(t);P.appendChild(w)}
 
-  // Standings table
-  var st = $("standingsTable");
-  var head = el("tr");
-  ["Pos","Driver","Team","Wins","Poles","Fastest Laps"].forEach(function (h) { head.appendChild(el("th", "", h)); });
-  head.appendChild(el("th", "r", "Points"));
-  st.appendChild(head);
-  table.forEach(function (t, i) {
-    var tr = el("tr", rowClass(i));
-    tr.appendChild(el("td", "pos", i + 1));
-    tr.appendChild(el("td", "", t.name));
-    tr.appendChild(el("td", "", t.team));
-    tr.appendChild(el("td", "", t.wins));
-    tr.appendChild(el("td", "", t.poles));
-    tr.appendChild(el("td", "", t.fl));
-    tr.appendChild(el("td", "pts", t.pts));
-    st.appendChild(tr);
-  });
-
-  // Calendar
-  var nextFound = false;
-  L.races.forEach(function (race, i) {
-    var p = race.date.split("-");
-    var card = el("div", "round" + (race.finished ? " done" : ""));
-    card.appendChild(el("div", "rd", "Round " + (i + 1)));
-    card.appendChild(el("div", "date", p[2]));
-    card.appendChild(el("div", "mon", MONTHS[parseInt(p[1], 10) - 1] + " " + p[0]));
-    card.appendChild(el("div", "trk", race.track));
-    card.appendChild(el("div", "det", race.country + " · " + race.laps + " laps" + (race.finished ? "" : " · " + L.raceTime)));
-    var label = "Upcoming", cls = "status";
-    if (race.finished) label = "Completed";
-    else if (!nextFound) { label = "Next race"; cls = "status next"; nextFound = true; }
-    card.appendChild(el("span", cls, label));
-    $("cal").appendChild(card);
-  });
-
-  // Results tabs
-  function showRace(race, index) {
-    var panel = $("panel");
-    panel.textContent = "";
-    panel.appendChild(el("h3", "", "Round " + (index + 1) + " · " + race.track));
-    panel.appendChild(el("p", "meta", race.country + " · " + race.laps + " laps" + (race.conditions ? " · " + race.conditions : "")));
-    var chips = el("div", "chips");
-    if (race.pole) chips.appendChild(el("span", "chip", "Pole: " + race.pole));
-    if (race.fl) chips.appendChild(el("span", "chip fl", "Fastest lap: " + race.fl.driver + " · " + race.fl.time));
-    panel.appendChild(chips);
-    var wrap = el("div", "scroll"), t = el("table"), h = el("tr");
-    ["Pos","Driver","Team","Grid","Fastest Lap","Time / Gap"].forEach(function (x) { h.appendChild(el("th", "", x)); });
-    h.appendChild(el("th", "r", "Pts"));
-    t.appendChild(h);
-    race.results.forEach(function (r, i) {
-      var tr = el("tr", rowClass(i));
-      tr.appendChild(el("td", "pos", i + 1));
-      tr.appendChild(el("td", "", r[0]));
-      tr.appendChild(el("td", "", teamOf[r[0]] || ""));
-      var g = el("td", "", r[1]);
-      if (r[1] === 1) g.appendChild(el("span", "badge pole", "POLE"));
-      tr.appendChild(g);
-      var isFl = race.fl && race.fl.driver === r[0];
-      var f = el("td", isFl ? "best" : "", r[2] || "-");
-      if (isFl) f.appendChild(el("span", "badge fl", "FL"));
-      tr.appendChild(f);
-      tr.appendChild(el("td", "", r[3]));
-      var pts = (L.points[i] || 0) + (isFl ? (L.fastestLapPoint || 0) : 0);
-      tr.appendChild(el("td", "pts", pts));
-      t.appendChild(tr);
-    });
-    wrap.appendChild(t);
-    panel.appendChild(wrap);
-  }
-
-  if (!done.length) {
-    $("panel").appendChild(el("p", "meta", "No races completed yet. Results will appear here after Round 1."));
-  } else {
-    var buttons = [];
-    done.forEach(function (race) {
-      var idx = L.races.indexOf(race);
-      var b = el("button", "", "R" + (idx + 1) + " " + (race.short || race.track));
-      b.type = "button";
-      b.addEventListener("click", function () {
-        buttons.forEach(function (x) { x.classList.remove("active"); });
-        b.classList.add("active");
-        showRace(race, idx);
-      });
-      buttons.push(b);
-      $("tabs").appendChild(b);
-    });
-    buttons[buttons.length - 1].click(); // show the latest race first
-  }
+if(!done.length){$("nvPanel").appendChild(el("p","meta","No races completed yet. Results will appear here after Round 1."))}
+else{var btns=[];
+  done.forEach(function(r){
+    var idx=L.races.indexOf(r),b=el("button","","R"+(idx+1)+" "+(r.short||r.track));b.type="button";
+    b.addEventListener("click",function(){btns.forEach(function(x){x.classList.remove("active")});b.classList.add("active");show(r,idx)});
+    btns.push(b);$("nvTabs").appendChild(b)});
+  btns[btns.length-1].click()}
 })();
 </script>
-
-</body></html>
+</div>
