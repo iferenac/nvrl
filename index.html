@@ -121,7 +121,7 @@ var L = {
     ["ADR_XPATRIOT","-","1:30.688","+29.799"],
     ["Nvr_SlowK67","-","1:32.369","+54.366"]
    ]},
-    {track:"Watkins Glen Short Course",short:"Watkins Glen",country:"USA",laps:0,conditions:"",date:"2026-12-20",
+    {track:"Watkins Glen Short Course",short:"Watkins Glen",country:"USA",laps:7,conditions:"",date:"2026-12-20",
    results:[
     ["NVR_Hot_Ayer","-","1:17.109","9:12.014"],
     ["NVR_Maverick","-","1:17.791","+00.506"],
@@ -133,7 +133,7 @@ var L = {
     ["RobRubberDown","-","1:18.391","+10.071"],
     ["Nvr_SlowK67","-","1:18.833","+14.802"]
    ]},
-    {track:"SUGO International Racing Course",short:"Sugo",country:"Japan",laps:0,conditions:"",date:"2026-12-20",
+    {track:"SUGO International Racing Course",short:"Sugo",country:"Japan",laps:7,conditions:"",date:"2026-12-20",
    results:[
     ["NVR_Maverick","-","1:27.528","10:21.078"],
     ["NVR_CrowAtian","-","1:27.176","+01.188"],
@@ -154,7 +154,7 @@ function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==und
 function sec(t){var p=String(t).split(":");return p.length===2?parseInt(p[0],10)*60+parseFloat(p[1]):parseFloat(t)}
 function rc(i){return i===0?"gold":i===1?"silver":i===2?"bronze":""}
 var teamOf={},T={};
-function ensure(n){if(!T[n]){T[n]={name:n,team:teamOf[n]||"-",pts:0,wins:0,poles:0,fl:0}}return T[n]}
+function ensure(n){if(!T[n]){T[n]={name:n,team:teamOf[n]||"-",pts:0,wins:0,pod:0,poles:0,fl:0}}return T[n]}
 L.drivers.forEach(function(d){teamOf[d.name]=d.team;ensure(d.name)});
 var done=[];
 L.races.forEach(function(r){
@@ -168,7 +168,7 @@ L.races.forEach(function(r){
     });done.push(r);}
 });
 done.forEach(function(r){
-  r.results.forEach(function(x,i){var t=T[x[0]];t.pts+=L.points[i]||0;if(i===0)t.wins++});
+  r.results.forEach(function(x,i){var t=T[x[0]];t.pts+=L.points[i]||0;if(i===0)t.wins++;if(i<3)t.pod++});
   if(r.pole&&T[r.pole])T[r.pole].poles++;
   if(r.fl){T[r.fl.driver].fl++;T[r.fl.driver].pts+=L.fastestLapPoint||0}
 });
@@ -185,7 +185,7 @@ $("nvD1").href=L.discord;$("nvD2").href=L.discord;
   var d=el("div","stat");d.appendChild(el("b","",s[0]));d.appendChild(el("span","",s[1]));$("nvStats").appendChild(d)});
 
 var st=$("nvStand"),h=el("tr");
-["Pos","Driver","Team","Wins","Poles","Fastest Laps"].forEach(function(x){h.appendChild(el("th","",x))});
+["Pos","Driver","Team","Wins","Podiums","Poles","Fastest Laps"].forEach(function(x){h.appendChild(el("th","",x))});
 h.appendChild(el("th","r","Points"));st.appendChild(h);
 if(!tab.length){var e=el("tr"),c0=el("td","","Standings will appear after the first race.");c0.colSpan=7;e.appendChild(c0);st.appendChild(e)}
 tab.forEach(function(t,i){
