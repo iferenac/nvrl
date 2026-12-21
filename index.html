@@ -191,7 +191,7 @@ if(!tab.length){var e=el("tr"),c0=el("td","","Standings will appear after the fi
 tab.forEach(function(t,i){
   var tr=el("tr",rc(i));
   tr.appendChild(el("td","pos",i+1));tr.appendChild(el("td","",t.name));tr.appendChild(el("td","",t.team));
-  tr.appendChild(el("td","",t.wins));tr.appendChild(el("td","",t.poles));tr.appendChild(el("td","",t.fl));
+  tr.appendChild(el("td","",t.wins));tr.appendChild(el("td","",t.pod));tr.appendChild(el("td","",t.poles));tr.appendChild(el("td","",t.fl));
   tr.appendChild(el("td","pts",t.pts));st.appendChild(tr)});
 
 var next=false;
