@@ -47,6 +47,7 @@
 #nvrl .date{font-size:26px;font-weight:bold;margin:8px 0 2px}
 #nvrl .mon{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:10px}
 #nvrl .trk{font-size:15px;font-weight:bold}
+#nvrl .lay{font-size:12px;color:var(--gold);margin-top:2px;letter-spacing:1px;text-transform:uppercase}
 #nvrl .det{font-size:12px;color:var(--muted);margin-top:4px;line-height:1.5}
 #nvrl .status{display:inline-block;margin-top:10px;font-size:11px;padding:4px 8px;border-radius:3px;background:var(--panel2);color:#b8b8b8;text-transform:uppercase;letter-spacing:1px}
 #nvrl .status.next{background:var(--gold);color:#000;font-weight:bold}
@@ -58,8 +59,8 @@
 </style>
 
 <header class="hero">
-  <!-- Logo: remove the comment marks and put your image address in src -->
-  <!-- <img src="https://YOURUSERNAME.github.io/nvrl/logo.png" alt="NVRL logo"> -->
+  <!-- LOGO: remove the comment marks and put your image address in src -->
+  <img src="https://raw.githubusercontent.com/iferenac/nvrl/refs/heads/main/NVRL-SC.png" alt="NVRL logo">
   <div class="tag" id="nvTag"></div>
   <h1 id="nvTitle"></h1>
   <p id="nvIntro"></p>
@@ -75,20 +76,21 @@
 (function(){
 /* ============ EDIT THIS AREA ============ */
 var L = {
-  name: "New Velocity Racing League", shortName: "NVRL", season: "Test Season",
+  name: "New Velocity Racing League", shortName: "", season: "Test Season",
   intro: "Weekly competitive sim racing for drivers who live for clean overtakes and hard fought podiums.",
   joinText: "Want a seat on the grid? Message us on Discord to apply. All skill levels are welcome, but clean racing is a must.",
-  raceDay: "Saturdays", raceTime: "8:00 PM CST (9:00 PM EST)",
+  raceDay: "Fridays", raceTime: "TBD",
 
   /* POINTS (16 drivers). Anyone beyond the end of a list gets minPoints. */
   pointsFeature: [25,21,18,16,14,12,11,10,9,8,7,6,5,4,3,2],
   pointsSprint:  [12,10,9,8,7,6,5,5,4,4,3,3,2,2,1,1],
-  minPoints: 0,
-  fastestLapBonus: {sprint:0, feature:1},
-  dnf: "min",          /* "normal" = scores for its position, "min" = minPoints, "zero" = 0 */
+  minPoints: 1,
+  fastestLapBonus: {sprint:1, feature:1},
+  dnf: "min",   /* "normal" = scores for its position, "min" = minPoints, "zero" = 0 */
 
   /* DROP ROUND: each driver's lowest round score is removed.
-     dropRounds = how many to drop (0 turns it off). dropAfter = completed rounds needed before dropping starts. */
+     dropRounds = how many to drop (0 turns it off).
+     dropAfter = completed rounds needed before dropping starts. */
   dropRounds: 1,
   dropAfter: 4,
 
@@ -100,64 +102,67 @@ var L = {
     {name:"SimEon 17",team:"-"},{name:"RobRubberDown",team:"-"}
   ],
 
-  /* ROUNDS. Each round can have a sprint and a feature.
+  /* ROUNDS.
+     Each round can have a sprint and a feature.
+     Layout: put layout:"..." on the round if both races use it, or inside sprint/feature to set each one.
+     Laps: same idea. laps on the round, or inside sprint/feature.
      Result rows: [driver, grid position or "-", fastest lap, race time or gap] in finishing order.
-     Optional on a race: pole:"DriverName" if the grid isn't shown. */
+     Optional on a race: pole:"DriverName" if the grid isn't shown.
+     Upcoming race with layout only: sprint:{layout:"Short Course"}, feature:{layout:"Full Course"} */
   rounds: [
-    {track:"Autumn Ring",short:"Autumn Ring",country:"Japan",laps:0,conditions:"",date:"2026-12-20",
-     sprint:{results:[
+    {track:"Autumn Ring",short:"Autumn Ring",country:"Japan",conditions:"",date:"2026-12-20",
+     sprint:{layout:"Original",laps:7,results:[ 
       ["Shred","-","1:20.281","9:31.042"],["NVR_CrowAtian","-","1:20.404","+02.465"],
       ["SimEon 17","-","1:20.082","+03.272"],["NVR_Hot_Ayer","-","1:20.677","+07.336"],
       ["Florinoda","-","1:20.689","+08.754"],["NVR_Maverick","-","1:21.160","+10.067"],
       ["ADR_XPATRIOT","-","1:21.603","+16.735"],["NVR_360Christy","-","1:21.487","+23.973"],
-      ["NVR_BUD","-","1:23.357","+32.405"],["Nvr_SlowK67","-","1:26.396","+59.312"],
+      ["NVR_BUD","-","1:23.357","+32.405"],["Nvr_SlowK67","-","1:26.396","+59.312"]
      ]},
-     feature:{results:[
+     feature:{layout:"East",laps:23,results:[
       ["Shred","-","1:20.281","9:31.042"],["NVR_CrowAtian","-","1:20.404","+02.465"],
       ["SimEon 17","-","1:20.082","+03.272"],["NVR_Hot_Ayer","-","1:20.677","+07.336"],
       ["Florinoda","-","1:20.689","+08.754"],["NVR_Maverick","-","1:21.160","+10.067"],
       ["ADR_XPATRIOT","-","1:21.603","+16.735"],["NVR_360Christy","-","1:21.487","+23.973"],
       ["NVR_BUD","-","1:23.357","+32.405"],["Nvr_SlowK67","-","1:26.396","+59.312"]
      ]}},
-    {track:"Sardegna Road Track",short:"Sardegna",country:"Italy",laps:0,conditions:"",date:"2026-12-20",
-     sprint:{results:[
-      ["Shred","-","1:20.281","9:31.042"],["NVR_CrowAtian","-","1:20.404","+02.465"],
-      ["SimEon 17","-","1:20.082","+03.272"],["NVR_Hot_Ayer","-","1:20.677","+07.336"],
-      ["Florinoda","-","1:20.689","+08.754"],["NVR_Maverick","-","1:21.160","+10.067"],
-      ["ADR_XPATRIOT","-","1:21.603","+16.735"],["NVR_360Christy","-","1:21.487","+23.973"],
-      ["NVR_BUD","-","1:23.357","+32.405"],["Nvr_SlowK67","-","1:26.396","+59.312"],
+    {track:"Sardegna Road Track",short:"Sardegna",country:"Italy",conditions:"",date:"2026-12-20",
+     sprint:{layout:"Layout B",laps:7,results:[ 
+      ["NVR_Maverick","-","1:29.025","10:33.892"],["NVR_CrowAtian","-","1:28.614","+01.227"],
+      ["Shred","-","1:28.652","+02.630"],["SimEon 17","-","1:28.434","+09.126"],
+      ["NVR_Hot_Ayer","-","1:29.052","+11.485"],["RobRubberDown","-","1:30.505","+16.755"],
+      ["NVR_BUD","-","1:29.711","+29.477"],["ADR_XPATRIOT","-","1:30.688","+29.799"],
+      ["Nvr_SlowK67","-","1:32.369","+54.366"]
      ]},
-     feature:{results:[
+     feature:{layout:"Layout A",laps:23,results:[
       ["NVR_Maverick","-","1:29.025","10:33.892"],["NVR_CrowAtian","-","1:28.614","+01.227"],
       ["Shred","-","1:28.652","+02.630"],["SimEon 17","-","1:28.434","+09.126"],
       ["NVR_Hot_Ayer","-","1:29.052","+11.485"],["RobRubberDown","-","1:30.505","+16.755"],
       ["NVR_BUD","-","1:29.711","+29.477"],["ADR_XPATRIOT","-","1:30.688","+29.799"],
       ["Nvr_SlowK67","-","1:32.369","+54.366"]
      ]}},
-    {track:"Watkins Glen Short Course",short:"Watkins Glen",country:"USA",laps:0,conditions:"",date:"2026-12-20",
-     sprint:{results:[
-      ["Shred","-","1:20.281","9:31.042"],["NVR_CrowAtian","-","1:20.404","+02.465"],
-      ["SimEon 17","-","1:20.082","+03.272"],["NVR_Hot_Ayer","-","1:20.677","+07.336"],
-      ["Florinoda","-","1:20.689","+08.754"],["NVR_Maverick","-","1:21.160","+10.067"],
-      ["ADR_XPATRIOT","-","1:21.603","+16.735"],["NVR_360Christy","-","1:21.487","+23.973"],
-      ["NVR_BUD","-","1:23.357","+32.405"],["Nvr_SlowK67","-","1:26.396","+59.312"],
+    {track:"Watkins Glen",short:"Watkins Glen",country:"USA",conditions:"",date:"2026-12-20",
+     sprint:{layout:"Short Course",laps:7,results:[ 
+      ["NVR_Hot_Ayer","-","1:17.109","9:12.014"],["NVR_Maverick","-","1:17.791","+00.506"],
+      ["NVR_CrowAtian","-","1:17.236","+01.090"],["Shred","-","1:16.955","+01.527"],
+      ["SimEon 17","-","1:17.061","+02.194"],["NVR_BUD","-","1:18.088","+06.283"],
+      ["ADR_XPATRIOT","-","1:18.088","+07.613"],["RobRubberDown","-","1:18.391","+10.071"],
+      ["Nvr_SlowK67","-","1:18.833","+14.802"]
      ]},
-     feature:{results:[
+     feature:{layout:"International Course",laps:23,results:[
       ["NVR_Hot_Ayer","-","1:17.109","9:12.014"],["NVR_Maverick","-","1:17.791","+00.506"],
       ["NVR_CrowAtian","-","1:17.236","+01.090"],["Shred","-","1:16.955","+01.527"],
       ["SimEon 17","-","1:17.061","+02.194"],["NVR_BUD","-","1:18.088","+06.283"],
       ["ADR_XPATRIOT","-","1:18.088","+07.613"],["RobRubberDown","-","1:18.391","+10.071"],
       ["Nvr_SlowK67","-","1:18.833","+14.802"]
      ]}},
-    {track:"SUGO International Racing Course",short:"Sugo",country:"Japan",laps:0,conditions:"",date:"2026-12-20",
-     sprint:{results:[
-      ["Shred","-","1:20.281","9:31.042"],["NVR_CrowAtian","-","1:20.404","+02.465"],
-      ["SimEon 17","-","1:20.082","+03.272"],["NVR_Hot_Ayer","-","1:20.677","+07.336"],
-      ["Florinoda","-","1:20.689","+08.754"],["NVR_Maverick","-","1:21.160","+10.067"],
-      ["ADR_XPATRIOT","-","1:21.603","+16.735"],["NVR_360Christy","-","1:21.487","+23.973"],
-      ["NVR_BUD","-","1:23.357","+32.405"],["Nvr_SlowK67","-","1:26.396","+59.312"],
+    {track:"SUGO",layout:"International Racing Course",short:"Sugo",country:"Japan",conditions:"",date:"2026-12-20",
+     sprint:{laps:7,results:[ 
+      ["NVR_Maverick","-","1:27.528","10:21.078"],["NVR_CrowAtian","-","1:27.176","+01.188"],
+      ["Shred","-","1:27.493","+02.774"],["SimEon 17","-","1:27.414","+05.130"],
+      ["NVR_Hot_Ayer","-","1:28.417","+10.314"],["NVR_BUD","-","1:29.755","+32.032"],
+      ["ADR_XPATRIOT","-","1:30.053","+32.765"],["Nvr_SlowK67","-","1:29.979","DNF"]
      ]},
-     feature:{results:[
+     feature:{laps:23,results:[
       ["NVR_Maverick","-","1:27.528","10:21.078"],["NVR_CrowAtian","-","1:27.176","+01.188"],
       ["Shred","-","1:27.493","+02.774"],["SimEon 17","-","1:27.414","+05.130"],
       ["NVR_Hot_Ayer","-","1:28.417","+10.314"],["NVR_BUD","-","1:29.755","+32.032"],
@@ -174,6 +179,8 @@ function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==und
 function sec(t){var p=String(t).split(":");return p.length===2?parseInt(p[0],10)*60+parseFloat(p[1]):parseFloat(t)}
 function rc(i){return i===0?"gold":i===1?"silver":i===2?"bronze":""}
 function has(r){return !!(r&&r.results&&r.results.length)}
+function layOf(rd,k){return (rd[k]&&rd[k].layout)||rd.layout||""}
+function lapsOf(rd,k){return (rd[k]&&rd[k].laps)||rd.laps||0}
 function basePts(kind,i,x){
   var list=kind==="sprint"?L.pointsSprint:L.pointsFeature;
   if(String(x[3]).toUpperCase()==="DNF"){if(L.dnf==="zero")return 0;if(L.dnf==="min")return L.minPoints}
@@ -253,7 +260,13 @@ L.rounds.forEach(function(rd,i){
   c.appendChild(el("div","date",p[2]));
   c.appendChild(el("div","mon",M[parseInt(p[1],10)-1]+" "+p[0]));
   c.appendChild(el("div","trk",rd.track));
-  c.appendChild(el("div","det",rd.country+(rd.laps?" · "+rd.laps+" laps":"")+" · Sprint + Feature"+(rd.complete?"":" · "+L.raceTime)));
+  var ls=layOf(rd,"sprint"),lf=layOf(rd,"feature");
+  if(ls&&lf&&ls!==lf){c.appendChild(el("div","lay","Sprint: "+ls));c.appendChild(el("div","lay","Feature: "+lf))}
+  else if(lf||ls)c.appendChild(el("div","lay",lf||ls));
+  var ns=lapsOf(rd,"sprint"),nf=lapsOf(rd,"feature"),lp="";
+  if(ns&&nf&&ns!==nf)lp=" · Sprint "+ns+" laps · Feature "+nf+" laps";
+  else if(ns||nf)lp=" · "+(nf||ns)+" laps";
+  c.appendChild(el("div","det",rd.country+lp+" · Sprint + Feature"+(rd.complete?"":" · "+L.raceTime)));
   var lab="Upcoming",cl="status";
   if(rd.complete)lab="Completed";else if(!next){lab="Next race";cl="status next";next=true}
   c.appendChild(el("span",cl,lab));$("nvCal").appendChild(c)});
@@ -261,8 +274,9 @@ L.rounds.forEach(function(rd,i){
 var cur={ri:null,k:"feature"};
 function show(ri,k){
   var rd=L.rounds[ri],r=rd[k],P=$("nvPanel");P.textContent="";
-  P.appendChild(el("h3","","Round "+(ri+1)+" · "+rd.track+" · "+KNAME[k]));
-  P.appendChild(el("p","meta",rd.country+(rd.laps?" · "+rd.laps+" laps":"")+(rd.conditions?" · "+rd.conditions:"")));
+  var lay=layOf(rd,k),n=lapsOf(rd,k);
+  P.appendChild(el("h3","","Round "+(ri+1)+" · "+rd.track+(lay?" · "+lay:"")+" · "+KNAME[k]));
+  P.appendChild(el("p","meta",rd.country+(n?" · "+n+" laps":"")+(rd.conditions?" · "+rd.conditions:"")));
   var ch=el("div","chips");
   if(r.pole)ch.appendChild(el("span","chip","Pole: "+r.pole));
   if(r.fl)ch.appendChild(el("span","chip fl","Fastest lap: "+r.fl.driver+" · "+r.fl.time));
