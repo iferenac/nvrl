@@ -1,6 +1,6 @@
 <div id="nvrl">
 <style>
-#nvrl{--gold:#b89e5a;--panel:#0e0e0e;--panel2:#181818;--muted:#9a9a9a;--line:#262626;background:#000;color:#f2f2f2;font-family:Arial,Helvetica,sans-serif;max-width:1200p x;margin:0 auto}
+#nvrl{--gold:#b89e5a;--panel:#0e0e0e;--panel2:#181818;--muted:#9a9a9a;--line:#262626;background:#000;color:#f2f2f2;font-family:Arial,Helvetica,sans-serif;max-width:1200px;margin:0 auto}
 #nvrl *{box-sizing:border-box}
 #nvrl .hero{padding:50px 5%;background:linear-gradient(120deg,#000 0%,#0b0b0b 55%,#2b2b2b 150%);border-bottom:4px solid var(--gold)}
 #nvrl .hero img{height:56px;width:auto;max-width:100%;display:block;margin-bottom:18px}
@@ -15,6 +15,7 @@
 #nvrl h2{font-size:clamp(22px,4vw,28px);text-transform:uppercase;font-style:italic;margin:0 0 20px}
 #nvrl h2 span{color:var(--gold)}
 #nvrl h3{margin:0}
+#nvrl .note{color:var(--muted);font-size:12px;margin:10px 0 0}
 #nvrl .scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
 #nvrl table{width:100%;border-collapse:collapse;background:var(--panel);min-width:560px}
 #nvrl th{background:var(--panel2);text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:1px;color:var(--gold);padding:12px 14px;white-space:nowrap}
@@ -24,14 +25,16 @@
 #nvrl td.pos{font-weight:bold;width:50px}
 #nvrl .gold td.pos{color:#ffd700}#nvrl .silver td.pos{color:#c0c0c0}#nvrl .bronze td.pos{color:#cd7f32}
 #nvrl td.pts{font-weight:bold;text-align:right}
+#nvrl td.dim{color:var(--muted)}
 #nvrl .badge{font-size:10px;padding:2px 5px;border-radius:3px;margin-left:6px;font-weight:bold}
 #nvrl .badge.pole{background:var(--gold);color:#000}
 #nvrl .badge.fl{background:#a855f7;color:#fff}
 #nvrl td.best{color:#d8b4fe;font-weight:bold}
-#nvrl .tablist{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+#nvrl .tablist{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
 #nvrl .tablist button{padding:10px 16px;background:var(--panel2);border:0;border-radius:4px;cursor:pointer;font-size:13px;font-weight:bold;text-transform:uppercase;letter-spacing:1px;color:#b8b8b8}
 #nvrl .tablist button:hover{background:#2a2a2a}
 #nvrl .tablist button.active{background:var(--gold);color:#000}
+#nvrl #nvSub button{padding:8px 14px;font-size:12px}
 #nvrl .meta{color:var(--muted);font-size:13px;margin:4px 0 14px}
 #nvrl .chips{display:flex;gap:12px;margin-bottom:16px;flex-wrap:wrap}
 #nvrl .chip{background:var(--panel2);border-left:3px solid var(--gold);padding:10px 16px;font-size:13px;border-radius:3px;color:#cfcfcf}
@@ -51,162 +54,215 @@
 #nvrl .join p{color:#bdbdbd;line-height:1.6;max-width:640px;margin:0}
 #nvrl .footer{padding:24px 5%;background:var(--panel);color:#7a7a7a;font-size:13px;text-align:center;border-top:1px solid var(--line)}
 @media(max-width:900px){#nvrl .cal{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:600px){#nvrl .cal{grid-template-columns:1fr}#nvrl .btn{display:block;text-align:center}}
+@media(max-width:600px){#nvrl .cal{grid-template-columns:1fr}}
 </style>
 
 <header class="hero">
-  <img src="https://raw.githubusercontent.com/iferenac/nvrl/refs/heads/main/NVRL-SC.png" alt="NVRL logo">
+  <!-- Logo: remove the comment marks and put your image address in src -->
+  <!-- <img src="https://YOURUSERNAME.github.io/nvrl/logo.png" alt="NVRL logo"> -->
   <div class="tag" id="nvTag"></div>
   <h1 id="nvTitle"></h1>
   <p id="nvIntro"></p>
   <div class="stats" id="nvStats"></div>
 </header>
-<section><h2>Season <span>Standings</span></h2><div class="scroll"><table id="nvStand"></table></div></section>
+<section><h2>Season <span>Standings</span></h2><div class="scroll"><table id="nvStand"></table></div><p class="note" id="nvNote"></p></section>
 <section><h2>Season <span>Calendar</span></h2><div class="cal" id="nvCal"></div></section>
-<section><h2>Race <span>Results</span></h2><div class="tablist" id="nvTabs"></div><div id="nvPanel"></div></section>
+<section><h2>Race <span>Results</span></h2><div class="tablist" id="nvTabs"></div><div class="tablist" id="nvSub"></div><div id="nvPanel"></div></section>
 <section class="join"><h2>Join the <span>Grid</span></h2><p id="nvJoin"></p></section>
 <div class="footer" id="nvFoot"></div>
+
 <script>
 (function(){
 /* ============ EDIT THIS AREA ============ */
 var L = {
-  name: "New Velocity Racing League", shortName: "", season: "Test Season",
+  name: "New Velocity Racing League", shortName: "NVRL", season: "Test Season",
   intro: "Weekly competitive sim racing for drivers who live for clean overtakes and hard fought podiums.",
-  joinText: "Want a seat on the grid? Join our Discord, attend a practice session and apply for a spot. All skill levels are welcome, but clean racing is a must.",
-  discord: "https://discord.gg/ph33JhC3Z",
-  raceDay: "Test Night", raceTime: "8:00pm CST",
-  points: [25,18,15,12,10,8,6,4,2,1],
-  fastestLapPoint: 1,
-  /* Optional: list drivers to set their team. Anyone not listed is added automatically with no team. */
+  joinText: "Want a seat on the grid? Message us on Discord to apply. All skill levels are welcome, but clean racing is a must.",
+  raceDay: "Saturdays", raceTime: "8:00 PM CST (9:00 PM EST)",
+
+  /* POINTS (16 drivers). Anyone beyond the end of a list gets minPoints. */
+  pointsFeature: [25,21,18,16,14,12,11,10,9,8,7,6,5,4,3,2],
+  pointsSprint:  [12,10,9,8,7,6,5,5,4,4,3,3,2,2,1,1],
+  minPoints: 0,
+  fastestLapBonus: {sprint:0, feature:1},
+  dnf: "min",          /* "normal" = scores for its position, "min" = minPoints, "zero" = 0 */
+
+  /* DROP ROUND: each driver's lowest round score is removed.
+     dropRounds = how many to drop (0 turns it off). dropAfter = completed rounds needed before dropping starts. */
+  dropRounds: 1,
+  dropAfter: 4,
+
+  /* Optional: set teams. Drivers not listed are added automatically with no team. */
   drivers: [
-  {name:"Shred",team:"RA"},
-  {name:"NVR_CrowAtian",team:"NVR"},
-  {name:"NVR_Hot_Ayer",team:"NVR"},
-  {name:"Florinoda",team:"S7R"},
-  {name:"NVR_Maverick",team:"NVR"},
-  {name:"NVR_XPATRIOT",team:"NVR"},
-  {name:"NVR_360Christy",team:"NVR"},
-  {name:"NVR_BUD",team:"NVR"},
-  {name:"Nvr_SlowK67",team:"NVR"},
-  {name:"SimEon 17",team:"-"},
-  {name:"RobRubberDown",team:"-"},
-],
-  /* result rows: [driver, grid position or "-", fastest lap, race time or gap] in finishing order.
+    {name:"Shred",team:"-"},{name:"NVR_CrowAtian",team:"NVR"},{name:"NVR_Hot_Ayer",team:"NVR"},
+    {name:"Florinoda",team:"-"},{name:"NVR_Maverick",team:"NVR"},{name:"ADR_XPATRIOT",team:"ADR"},
+    {name:"NVR_360Christy",team:"NVR"},{name:"NVR_BUD",team:"NVR"},{name:"Nvr_SlowK67",team:"NVR"},
+    {name:"SimEon 17",team:"-"},{name:"RobRubberDown",team:"-"}
+  ],
+
+  /* ROUNDS. Each round can have a sprint and a feature.
+     Result rows: [driver, grid position or "-", fastest lap, race time or gap] in finishing order.
      Optional on a race: pole:"DriverName" if the grid isn't shown. */
-  races: [
-    {track:"Autumn Ring",short:"Autumn Ring",country:"Japan",laps:7,conditions:"",date:"2026-12-20",
- results:[
-  ["Shred","-","1:20.281","9:31.042"],
-  ["NVR_CrowAtian","-","1:20.404","+02.465"],
-  ["SimEon 17","-","1:20.082","+03.272"],
-  ["NVR_Hot_Ayer","-","1:20.677","+07.336"],
-  ["Florinoda","-","1:20.689","+08.754"],
-  ["NVR_Maverick","-","1:21.160","+10.067"],
-  ["NVR_XPATRIOT","-","1:21.603","+16.735"],
-  ["NVR_360Christy","-","1:21.487","+23.973"],
-  ["NVR_BUD","-","1:23.357","+32.405"],
-  ["Nvr_SlowK67","-","1:26.396","+59.312"]
- ]},
-    {track:"Sardegna Road Track - Layout B",short:"Sardegna",country:"Italy",laps:7,conditions:"",date:"2026-12-20",
-   results:[
-    ["NVR_Maverick","-","1:29.025","10:33.892"],
-    ["NVR_CrowAtian","-","1:28.614","+01.227"],
-    ["Shred","-","1:28.652","+02.630"],
-    ["SimEon 17","-","1:28.434","+09.126"],
-    ["NVR_Hot_Ayer","-","1:29.052","+11.485"],
-    ["RobRubberDown","-","1:30.505","+16.755"],
-    ["NVR_BUD","-","1:29.711","+29.477"],
-    ["NVR_XPATRIOT","-","1:30.688","+29.799"],
-    ["Nvr_SlowK67","-","1:32.369","+54.366"]
-   ]},
-    {track:"Watkins Glen Short Course",short:"Watkins Glen",country:"USA",laps:7,conditions:"",date:"2026-12-20",
-   results:[
-    ["NVR_Hot_Ayer","-","1:17.109","9:12.014"],
-    ["NVR_Maverick","-","1:17.791","+00.506"],
-    ["NVR_CrowAtian","-","1:17.236","+01.090"],
-    ["Shred","-","1:16.955","+01.527"],
-    ["SimEon 17","-","1:17.061","+02.194"],
-    ["NVR_BUD","-","1:18.088","+06.283"],
-    ["NVR_XPATRIOT","-","1:18.088","+07.613"],
-    ["RobRubberDown","-","1:18.391","+10.071"],
-    ["Nvr_SlowK67","-","1:18.833","+14.802"]
-   ]},
-    {track:"SUGO International Racing Course",short:"Sugo",country:"Japan",laps:7,conditions:"",date:"2026-12-20",
-   results:[
-    ["NVR_Maverick","-","1:27.528","10:21.078"],
-    ["NVR_CrowAtian","-","1:27.176","+01.188"],
-    ["Shred","-","1:27.493","+02.774"],
-    ["SimEon 17","-","1:27.414","+05.130"],
-    ["NVR_Hot_Ayer","-","1:28.417","+10.314"],
-    ["NVR_BUD","-","1:29.755","+32.032"],
-    ["NVR_XPATRIOT","-","1:30.053","+32.765"],
-    ["Nvr_SlowK67","-","1:29.979","DNF"]
-   ]}
+  rounds: [
+    {track:"Autumn Ring",short:"Autumn Ring",country:"Japan",laps:0,conditions:"",date:"2026-12-20",
+     sprint:{results:[
+      ["Shred","-","1:20.281","9:31.042"],["NVR_CrowAtian","-","1:20.404","+02.465"],
+      ["SimEon 17","-","1:20.082","+03.272"],["NVR_Hot_Ayer","-","1:20.677","+07.336"],
+      ["Florinoda","-","1:20.689","+08.754"],["NVR_Maverick","-","1:21.160","+10.067"],
+      ["ADR_XPATRIOT","-","1:21.603","+16.735"],["NVR_360Christy","-","1:21.487","+23.973"],
+      ["NVR_BUD","-","1:23.357","+32.405"],["Nvr_SlowK67","-","1:26.396","+59.312"],
+     ]},
+     feature:{results:[
+      ["Shred","-","1:20.281","9:31.042"],["NVR_CrowAtian","-","1:20.404","+02.465"],
+      ["SimEon 17","-","1:20.082","+03.272"],["NVR_Hot_Ayer","-","1:20.677","+07.336"],
+      ["Florinoda","-","1:20.689","+08.754"],["NVR_Maverick","-","1:21.160","+10.067"],
+      ["ADR_XPATRIOT","-","1:21.603","+16.735"],["NVR_360Christy","-","1:21.487","+23.973"],
+      ["NVR_BUD","-","1:23.357","+32.405"],["Nvr_SlowK67","-","1:26.396","+59.312"]
+     ]}},
+    {track:"Sardegna Road Track",short:"Sardegna",country:"Italy",laps:0,conditions:"",date:"2026-12-20",
+     sprint:{results:[
+      ["Shred","-","1:20.281","9:31.042"],["NVR_CrowAtian","-","1:20.404","+02.465"],
+      ["SimEon 17","-","1:20.082","+03.272"],["NVR_Hot_Ayer","-","1:20.677","+07.336"],
+      ["Florinoda","-","1:20.689","+08.754"],["NVR_Maverick","-","1:21.160","+10.067"],
+      ["ADR_XPATRIOT","-","1:21.603","+16.735"],["NVR_360Christy","-","1:21.487","+23.973"],
+      ["NVR_BUD","-","1:23.357","+32.405"],["Nvr_SlowK67","-","1:26.396","+59.312"],
+     ]},
+     feature:{results:[
+      ["NVR_Maverick","-","1:29.025","10:33.892"],["NVR_CrowAtian","-","1:28.614","+01.227"],
+      ["Shred","-","1:28.652","+02.630"],["SimEon 17","-","1:28.434","+09.126"],
+      ["NVR_Hot_Ayer","-","1:29.052","+11.485"],["RobRubberDown","-","1:30.505","+16.755"],
+      ["NVR_BUD","-","1:29.711","+29.477"],["ADR_XPATRIOT","-","1:30.688","+29.799"],
+      ["Nvr_SlowK67","-","1:32.369","+54.366"]
+     ]}},
+    {track:"Watkins Glen Short Course",short:"Watkins Glen",country:"USA",laps:0,conditions:"",date:"2026-12-20",
+     sprint:{results:[
+      ["Shred","-","1:20.281","9:31.042"],["NVR_CrowAtian","-","1:20.404","+02.465"],
+      ["SimEon 17","-","1:20.082","+03.272"],["NVR_Hot_Ayer","-","1:20.677","+07.336"],
+      ["Florinoda","-","1:20.689","+08.754"],["NVR_Maverick","-","1:21.160","+10.067"],
+      ["ADR_XPATRIOT","-","1:21.603","+16.735"],["NVR_360Christy","-","1:21.487","+23.973"],
+      ["NVR_BUD","-","1:23.357","+32.405"],["Nvr_SlowK67","-","1:26.396","+59.312"],
+     ]},
+     feature:{results:[
+      ["NVR_Hot_Ayer","-","1:17.109","9:12.014"],["NVR_Maverick","-","1:17.791","+00.506"],
+      ["NVR_CrowAtian","-","1:17.236","+01.090"],["Shred","-","1:16.955","+01.527"],
+      ["SimEon 17","-","1:17.061","+02.194"],["NVR_BUD","-","1:18.088","+06.283"],
+      ["ADR_XPATRIOT","-","1:18.088","+07.613"],["RobRubberDown","-","1:18.391","+10.071"],
+      ["Nvr_SlowK67","-","1:18.833","+14.802"]
+     ]}},
+    {track:"SUGO International Racing Course",short:"Sugo",country:"Japan",laps:0,conditions:"",date:"2026-12-20",
+     sprint:{results:[
+      ["Shred","-","1:20.281","9:31.042"],["NVR_CrowAtian","-","1:20.404","+02.465"],
+      ["SimEon 17","-","1:20.082","+03.272"],["NVR_Hot_Ayer","-","1:20.677","+07.336"],
+      ["Florinoda","-","1:20.689","+08.754"],["NVR_Maverick","-","1:21.160","+10.067"],
+      ["ADR_XPATRIOT","-","1:21.603","+16.735"],["NVR_360Christy","-","1:21.487","+23.973"],
+      ["NVR_BUD","-","1:23.357","+32.405"],["Nvr_SlowK67","-","1:26.396","+59.312"],
+     ]},
+     feature:{results:[
+      ["NVR_Maverick","-","1:27.528","10:21.078"],["NVR_CrowAtian","-","1:27.176","+01.188"],
+      ["Shred","-","1:27.493","+02.774"],["SimEon 17","-","1:27.414","+05.130"],
+      ["NVR_Hot_Ayer","-","1:28.417","+10.314"],["NVR_BUD","-","1:29.755","+32.032"],
+      ["ADR_XPATRIOT","-","1:30.053","+32.765"],["Nvr_SlowK67","-","1:29.979","DNF"]
+     ]}}
   ]
 };
 /* ============ END EDIT AREA ============ */
 
 var M=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+var KINDS=["sprint","feature"],KNAME={sprint:"Sprint",feature:"Feature"};
 function $(i){return document.getElementById(i)}
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e}
 function sec(t){var p=String(t).split(":");return p.length===2?parseInt(p[0],10)*60+parseFloat(p[1]):parseFloat(t)}
 function rc(i){return i===0?"gold":i===1?"silver":i===2?"bronze":""}
+function has(r){return !!(r&&r.results&&r.results.length)}
+function basePts(kind,i,x){
+  var list=kind==="sprint"?L.pointsSprint:L.pointsFeature;
+  if(String(x[3]).toUpperCase()==="DNF"){if(L.dnf==="zero")return 0;if(L.dnf==="min")return L.minPoints}
+  return i<list.length?list[i]:L.minPoints}
 var teamOf={},T={};
-function ensure(n){if(!T[n]){T[n]={name:n,team:teamOf[n]||"-",pts:0,wins:0,pod:0,poles:0,fl:0}}return T[n]}
+function ensure(n){if(!T[n]){T[n]={name:n,team:teamOf[n]||"-",wins:0,pod:0,poles:0,fl:0,rp:{},pts:0,total:0,dropped:[]}}return T[n]}
 L.drivers.forEach(function(d){teamOf[d.name]=d.team;ensure(d.name)});
-var done=[];
-L.races.forEach(function(r){
-  r.finished=!!(r.results&&r.results.length);
-  if(r.finished){r.pole=r.pole||null;r.fl=null;
+
+var doneRounds=[];
+L.rounds.forEach(function(rd,ri){
+  KINDS.forEach(function(k){
+    var r=rd[k];if(!has(r))return;
+    r.pole=r.pole||null;r.fl=null;
     r.results.forEach(function(x){
       ensure(x[0]);
       if(x[1]===1)r.pole=x[0];
       var s=sec(x[2]);
       if(!isNaN(s)&&(!r.fl||s<r.fl.sec))r.fl={driver:x[0],time:x[2],sec:s};
-    });done.push(r);}
+    });
+  });
+  rd.finished=has(rd.sprint)||has(rd.feature);
+  rd.complete=has(rd.feature);
+  if(rd.finished)doneRounds.push(ri);
 });
-done.forEach(function(r){
-  r.results.forEach(function(x,i){var t=T[x[0]];t.pts+=L.points[i]||0;if(i===0)t.wins++;if(i<3)t.pod++});
-  if(r.pole&&T[r.pole])T[r.pole].poles++;
-  if(r.fl){T[r.fl.driver].fl++;T[r.fl.driver].pts+=L.fastestLapPoint||0}
+L.rounds.forEach(function(rd,ri){
+  KINDS.forEach(function(k){
+    var r=rd[k];if(!has(r))return;
+    r.results.forEach(function(x,i){
+      var t=T[x[0]];
+      t.rp[ri]=(t.rp[ri]||0)+basePts(k,i,x);
+      if(i===0)t.wins++;
+      if(i<3)t.pod++;
+    });
+    if(r.pole&&T[r.pole])T[r.pole].poles++;
+    if(r.fl){var f=T[r.fl.driver];f.fl++;f.rp[ri]=(f.rp[ri]||0)+((L.fastestLapBonus||{})[k]||0)}
+  });
 });
-var tab=Object.keys(T).map(function(k){return T[k]});
-tab.sort(function(a,b){return b.pts-a.pts||b.wins-a.wins||a.name.localeCompare(b.name)});
+var dropOn=L.dropRounds>0&&doneRounds.length>=L.dropAfter;
+Object.keys(T).forEach(function(n){
+  var t=T[n],all=doneRounds.map(function(ri){return {ri:ri,p:t.rp[ri]||0}});
+  t.total=all.reduce(function(a,b){return a+b.p},0);
+  if(dropOn){
+    t.dropped=all.slice().sort(function(a,b){return a.p-b.p||a.ri-b.ri}).slice(0,L.dropRounds);
+  }
+  t.pts=t.total-t.dropped.reduce(function(a,b){return a+b.p},0);
+});
+var tab=Object.keys(T).map(function(k){return T[k]}).filter(function(t){return t.total>0||doneRounds.length===0});
+tab.sort(function(a,b){return b.pts-a.pts||b.wins-a.wins||b.pod-a.pod||a.name.localeCompare(b.name)});
 
 $("nvTag").textContent=L.name+" · "+L.season;
 $("nvTitle").textContent=L.shortName;
 $("nvIntro").textContent=L.intro;
 $("nvJoin").textContent=L.joinText;
 $("nvFoot").textContent="© "+new Date().getFullYear()+" "+L.name+" ("+L.shortName+")";
-[[tab.length,"Drivers"],[done.length+" / "+L.races.length,"Rounds Complete"],[L.raceDay,L.raceTime]].forEach(function(s){
+[[tab.length,"Drivers"],[doneRounds.length+" / "+L.rounds.length,"Rounds Complete"],[L.raceDay,L.raceTime]].forEach(function(s){
   var d=el("div","stat");d.appendChild(el("b","",s[0]));d.appendChild(el("span","",s[1]));$("nvStats").appendChild(d)});
+$("nvNote").textContent=L.dropRounds>0
+  ?"Each driver's lowest round score is dropped"+(L.dropAfter>1?" once "+L.dropAfter+" rounds are complete":"")+". A round not entered counts as 0."
+  :"";
 
 var st=$("nvStand"),h=el("tr");
-["Pos","Driver","Team","Wins","Podiums","Poles","Fastest Laps"].forEach(function(x){h.appendChild(el("th","",x))});
+["Pos","Driver","Team","Wins","Podiums","Poles","Fastest Laps","Total","Dropped"].forEach(function(x){h.appendChild(el("th","",x))});
 h.appendChild(el("th","r","Points"));st.appendChild(h);
-if(!tab.length){var e=el("tr"),c0=el("td","","Standings will appear after the first race.");c0.colSpan=7;e.appendChild(c0);st.appendChild(e)}
+if(!tab.length){var e=el("tr"),c0=el("td","","Standings will appear after the first race.");c0.colSpan=10;e.appendChild(c0);st.appendChild(e)}
 tab.forEach(function(t,i){
   var tr=el("tr",rc(i));
   tr.appendChild(el("td","pos",i+1));tr.appendChild(el("td","",t.name));tr.appendChild(el("td","",t.team));
   tr.appendChild(el("td","",t.wins));tr.appendChild(el("td","",t.pod));tr.appendChild(el("td","",t.poles));tr.appendChild(el("td","",t.fl));
+  tr.appendChild(el("td","dim",t.total));
+  tr.appendChild(el("td","dim",t.dropped.length?t.dropped.map(function(d){return "R"+(d.ri+1)+" ("+d.p+")"}).join(", "):"-"));
   tr.appendChild(el("td","pts",t.pts));st.appendChild(tr)});
 
 var next=false;
-L.races.forEach(function(r,i){
-  var p=r.date.split("-"),c=el("div","round"+(r.finished?" done":""));
+L.rounds.forEach(function(rd,i){
+  var p=rd.date.split("-"),c=el("div","round"+(rd.complete?" done":""));
   c.appendChild(el("div","rd","Round "+(i+1)));
   c.appendChild(el("div","date",p[2]));
   c.appendChild(el("div","mon",M[parseInt(p[1],10)-1]+" "+p[0]));
-  c.appendChild(el("div","trk",r.track));
-  c.appendChild(el("div","det",r.country+(r.laps?" · "+r.laps+" laps":"")+(r.finished?"":" · "+L.raceTime)));
+  c.appendChild(el("div","trk",rd.track));
+  c.appendChild(el("div","det",rd.country+(rd.laps?" · "+rd.laps+" laps":"")+" · Sprint + Feature"+(rd.complete?"":" · "+L.raceTime)));
   var lab="Upcoming",cl="status";
-  if(r.finished)lab="Completed";else if(!next){lab="Next race";cl="status next";next=true}
+  if(rd.complete)lab="Completed";else if(!next){lab="Next race";cl="status next";next=true}
   c.appendChild(el("span",cl,lab));$("nvCal").appendChild(c)});
 
-function show(r,idx){
-  var P=$("nvPanel");P.textContent="";
-  P.appendChild(el("h3","","Round "+(idx+1)+" · "+r.track));
-  P.appendChild(el("p","meta",r.country+(r.laps?" · "+r.laps+" laps":"")+(r.conditions?" · "+r.conditions:"")));
+var cur={ri:null,k:"feature"};
+function show(ri,k){
+  var rd=L.rounds[ri],r=rd[k],P=$("nvPanel");P.textContent="";
+  P.appendChild(el("h3","","Round "+(ri+1)+" · "+rd.track+" · "+KNAME[k]));
+  P.appendChild(el("p","meta",rd.country+(rd.laps?" · "+rd.laps+" laps":"")+(rd.conditions?" · "+rd.conditions:"")));
   var ch=el("div","chips");
   if(r.pole)ch.appendChild(el("span","chip","Pole: "+r.pole));
   if(r.fl)ch.appendChild(el("span","chip fl","Fastest lap: "+r.fl.driver+" · "+r.fl.time));
@@ -214,6 +270,7 @@ function show(r,idx){
   var w=el("div","scroll"),t=el("table"),hh=el("tr");
   ["Pos","Driver","Team","Grid","Fastest Lap","Time / Gap"].forEach(function(x){hh.appendChild(el("th","",x))});
   hh.appendChild(el("th","r","Pts"));t.appendChild(hh);
+  var bonus=(L.fastestLapBonus||{})[k]||0;
   r.results.forEach(function(x,i){
     var tr=el("tr",rc(i));
     tr.appendChild(el("td","pos",i+1));tr.appendChild(el("td","",x[0]));tr.appendChild(el("td","",T[x[0]].team));
@@ -223,17 +280,24 @@ function show(r,idx){
     var isFl=r.fl&&r.fl.driver===x[0],f=el("td",isFl?"best":"",x[2]||"-");
     if(isFl)f.appendChild(el("span","badge fl","FL"));tr.appendChild(f);
     tr.appendChild(el("td","",x[3]));
-    tr.appendChild(el("td","pts",(L.points[i]||0)+(isFl?(L.fastestLapPoint||0):0)));
+    tr.appendChild(el("td","pts",basePts(k,i,x)+(isFl?bonus:0)));
     t.appendChild(tr)});
   w.appendChild(t);P.appendChild(w)}
-
-if(!done.length){$("nvPanel").appendChild(el("p","meta","No races completed yet. Results will appear here after Round 1."))}
-else{var btns=[];
-  done.forEach(function(r){
-    var idx=L.races.indexOf(r),b=el("button","","R"+(idx+1)+" "+(r.short||r.track));b.type="button";
-    b.addEventListener("click",function(){btns.forEach(function(x){x.classList.remove("active")});b.classList.add("active");show(r,idx)});
-    btns.push(b);$("nvTabs").appendChild(b)});
-  btns[btns.length-1].click()}
+function render(){
+  var tabs=$("nvTabs"),sub=$("nvSub");tabs.textContent="";sub.textContent="";
+  doneRounds.forEach(function(ri){
+    var rd=L.rounds[ri],b=el("button",ri===cur.ri?"active":"","R"+(ri+1)+" "+(rd.short||rd.track));b.type="button";
+    b.addEventListener("click",function(){
+      cur.ri=ri;if(!has(rd[cur.k]))cur.k=has(rd.feature)?"feature":"sprint";render()});
+    tabs.appendChild(b)});
+  KINDS.forEach(function(k){
+    if(!has(L.rounds[cur.ri][k]))return;
+    var b=el("button",k===cur.k?"active":"",KNAME[k]);b.type="button";
+    b.addEventListener("click",function(){cur.k=k;render()});
+    sub.appendChild(b)});
+  show(cur.ri,cur.k)}
+if(!doneRounds.length){$("nvPanel").appendChild(el("p","meta","No races completed yet. Results will appear here after Round 1."))}
+else{cur.ri=doneRounds[doneRounds.length-1];cur.k=has(L.rounds[cur.ri].feature)?"feature":"sprint";render()}
 })();
 </script>
 </div>
