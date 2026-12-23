@@ -59,7 +59,6 @@
 </style>
 
 <header class="hero">
-  <!-- LOGO: remove the comment marks and put your image address in src -->
   <img src="https://raw.githubusercontent.com/iferenac/nvrl/refs/heads/main/NVRL-SC.png" alt="NVRL logo">
   <div class="tag" id="nvTag"></div>
   <h1 id="nvTitle"></h1>
@@ -86,6 +85,7 @@ var L = {
   pointsSprint:  [18,16,14,12,10,9,8,7,6,5,4,3,2,1,1,1],
   minPoints: 1,
   fastestLapBonus: {sprint:1, feature:1},
+  polePoints: 1,   /* bonus point for pole position (Sprint qualifying). Set 0 to turn off. */
   dnf: "normal",   /* "normal" = scores for its position, "min" = minPoints, "zero" = 0 */
 
   /* DROP ROUND: each driver's lowest round score is removed.
@@ -103,54 +103,72 @@ var L = {
   ],
 
   /* ROUNDS.
-     Each round can have a sprint and a feature.
+     Each round can have quali, a sprint and a feature.
+     QUALI (sets the Sprint grid): quali:{results:[ ["Driver","1:23.456"], ["Driver2","1:23.789"] ]}
+       Listed in grid order. First row = pole = +polePoints and +1 Poles stat.
      Layout: put layout:"..." on the round if both races use it, or inside sprint/feature to set each one.
      Laps: same idea. laps on the round, or inside sprint/feature.
      Result rows: [driver, grid position or "-", fastest lap, race time or gap] in finishing order.
-     Optional on a race: pole:"DriverName" if the grid isn't shown.
+     Optional on a Sprint: pole:"DriverName" if there is no quali data and the grid isn't shown.
      Upcoming race with layout only: sprint:{layout:"Short Course"}, feature:{layout:"Full Course"} */
   rounds: [
     {track:"Autumn Ring",short:"Autumn Ring",country:"Japan",conditions:"Sunny",date:"2027-01-30",
-     sprint:{layout:"Original",laps:7,results:[ 
-       
+     quali:{results:[
+
+     ]},
+     sprint:{layout:"Original",laps:7,results:[
+
      ]},
      feature:{layout:"East",laps:23,results:[
-      
+
      ]}},
     {track:"Sardegna Road Track",short:"Sardegna",country:"Italy",conditions:"",date:"2027-02-13",
-     sprint:{layout:"Layout B",laps:7,results:[ 
-      
+     quali:{results:[
+
+     ]},
+     sprint:{layout:"Layout B",laps:7,results:[
+
      ]},
      feature:{layout:"Layout A",laps:23,results:[
-      
+
      ]}},
     {track:"Watkins Glen",short:"Watkins Glen",country:"USA",conditions:"",date:"2027-02-27",
-     sprint:{layout:"Short Course",laps:7,results:[ 
-      
+     quali:{results:[
+
+     ]},
+     sprint:{layout:"Short Course",laps:7,results:[
+
      ]},
      feature:{layout:"International Course",laps:23,results:[
-      
+
      ]}},
     {track:"SUGO",layout:"International Racing Course",short:"Sugo",country:"Japan",conditions:"",date:"2027-03-13",
-     sprint:{laps:7,results:[ 
-      
+     quali:{results:[
+
+     ]},
+     sprint:{laps:7,results:[
+
      ]},
      feature:{laps:23,results:[
-       
+
      ]}},
     {track:"Catalunya",short:"Catalunya",country:"Spain",conditions:"",date:"2027-03-27",
-     sprint:{layout:"Chicane",laps:7,results:[ 
-      
+     quali:{results:[
+
+     ]},
+     sprint:{layout:"Chicane",laps:7,results:[
+
      ]},
      feature:{layout:"No-Chicane",laps:23,results:[
-       
+
      ]}}
   ]
 };
 /* ============ END EDIT AREA ============ */
 
 var M=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
-var KINDS=["sprint","feature"],KNAME={sprint:"Sprint",feature:"Feature"};
+var KINDS=["sprint","feature"],SUBS=["quali","sprint","feature"],KNAME={quali:"Qualifying",sprint:"Sprint",feature:"Feature"};
+var PP=L.polePoints||0;
 function $(i){return document.getElementById(i)}
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e}
 function sec(t){var p=String(t).split(":");return p.length===2?parseInt(p[0],10)*60+parseFloat(p[1]):parseFloat(t)}
@@ -168,6 +186,7 @@ L.drivers.forEach(function(d){teamOf[d.name]=d.team;ensure(d.name)});
 
 var doneRounds=[];
 L.rounds.forEach(function(rd,ri){
+  if(has(rd.quali))rd.quali.results.forEach(function(q){ensure(q[0])});
   KINDS.forEach(function(k){
     var r=rd[k];if(!has(r))return;
     r.pole=r.pole||null;r.fl=null;
@@ -177,6 +196,8 @@ L.rounds.forEach(function(rd,ri){
       var s=sec(x[2]);
       if(!isNaN(s)&&(!r.fl||s<r.fl.sec))r.fl={driver:x[0],time:x[2],sec:s};
     });
+    /* Sprint pole comes from qualifying when available */
+    if(k==="sprint"&&has(rd.quali))r.pole=rd.quali.results[0][0];
   });
   rd.finished=has(rd.sprint)||has(rd.feature);
   rd.complete=has(rd.feature);
@@ -191,7 +212,11 @@ L.rounds.forEach(function(rd,ri){
       if(i===0)t.wins++;
       if(i<3)t.pod++;
     });
-    if(r.pole&&T[r.pole])T[r.pole].poles++;
+    /* Pole stat and pole point: Sprint only */
+    if(k==="sprint"&&r.pole&&T[r.pole]){
+      T[r.pole].poles++;
+      T[r.pole].rp[ri]=(T[r.pole].rp[ri]||0)+PP;
+    }
     if(r.fl){var f=T[r.fl.driver];f.fl++;f.rp[ri]=(f.rp[ri]||0)+((L.fastestLapBonus||{})[k]||0)}
   });
 });
@@ -214,9 +239,10 @@ $("nvJoin").textContent=L.joinText;
 $("nvFoot").textContent="© "+new Date().getFullYear()+" "+L.name+" ("+L.shortName+")";
 [[tab.length,"Drivers"],[doneRounds.length+" / "+L.rounds.length,"Rounds Complete"],[L.raceDay,L.raceTime]].forEach(function(s){
   var d=el("div","stat");d.appendChild(el("b","",s[0]));d.appendChild(el("span","",s[1]));$("nvStats").appendChild(d)});
-$("nvNote").textContent=L.dropRounds>0
-  ?"Each driver's lowest round score is dropped"+(L.dropAfter>1?" once "+L.dropAfter+" rounds are complete":"")+". A round not entered counts as 0."
-  :"";
+var noteTxt=[];
+if(PP>0)noteTxt.push("Pole position (Sprint qualifying): +"+PP+" pt.");
+if(L.dropRounds>0)noteTxt.push("Each driver's lowest round score is dropped"+(L.dropAfter>1?" once "+L.dropAfter+" rounds are complete":"")+". A round not entered counts as 0.");
+$("nvNote").textContent=noteTxt.join(" ");
 
 var st=$("nvStand"),h=el("tr");
 ["Pos","Driver","Team","Wins","Podiums","Poles","Fastest Laps","Total","Dropped"].forEach(function(x){h.appendChild(el("th","",x))});
@@ -243,19 +269,46 @@ L.rounds.forEach(function(rd,i){
   var ns=lapsOf(rd,"sprint"),nf=lapsOf(rd,"feature"),lp="";
   if(ns&&nf&&ns!==nf)lp=" · Sprint "+ns+" laps · Feature "+nf+" laps";
   else if(ns||nf)lp=" · "+(nf||ns)+" laps";
-  c.appendChild(el("div","det",rd.country+lp+" · Sprint + Feature"+(rd.complete?"":" · "+L.raceTime)));
+  c.appendChild(el("div","det",rd.country+lp+" · Quali + Sprint + Feature"+(rd.complete?"":" · "+L.raceTime)));
   var lab="Upcoming",cl="status";
   if(rd.complete)lab="Completed";else if(!next){lab="Next race";cl="status next";next=true}
   c.appendChild(el("span",cl,lab));$("nvCal").appendChild(c)});
 
 var cur={ri:null,k:"feature"};
+function showQuali(ri){
+  var rd=L.rounds[ri],q=rd.quali,P=$("nvPanel");P.textContent="";
+  var lay=layOf(rd,"sprint");
+  P.appendChild(el("h3","","Round "+(ri+1)+" · "+rd.track+(lay?" · "+lay:"")+" · Qualifying"));
+  P.appendChild(el("p","meta","Sets the Sprint grid"+(PP>0?" · Pole position earns +"+PP+" pt":"")+(rd.conditions?" · "+rd.conditions:"")));
+  var ch=el("div","chips");
+  ch.appendChild(el("span","chip","Pole: "+q.results[0][0]+(q.results[0][1]?" · "+q.results[0][1]:"")));
+  P.appendChild(ch);
+  var w=el("div","scroll"),t=el("table"),hh=el("tr");
+  ["Pos","Driver","Team","Best Lap","Gap"].forEach(function(x){hh.appendChild(el("th","",x))});
+  hh.appendChild(el("th","r","Pts"));t.appendChild(hh);
+  var ps=sec(q.results[0][1]);
+  q.results.forEach(function(x,i){
+    var tr=el("tr",rc(i));
+    tr.appendChild(el("td","pos",i+1));
+    var d=el("td","",x[0]);
+    if(i===0)d.appendChild(el("span","badge pole","POLE"));
+    tr.appendChild(d);
+    tr.appendChild(el("td","",(T[x[0]]||{}).team||"-"));
+    tr.appendChild(el("td","",x[1]||"-"));
+    var s=sec(x[1]),gap="-";
+    if(i>0&&!isNaN(s)&&!isNaN(ps))gap="+"+(s-ps).toFixed(3);
+    tr.appendChild(el("td","dim",gap));
+    tr.appendChild(el("td","pts",i===0&&PP>0?"+"+PP:"-"));
+    t.appendChild(tr)});
+  w.appendChild(t);P.appendChild(w)}
 function show(ri,k){
+  if(k==="quali"){showQuali(ri);return}
   var rd=L.rounds[ri],r=rd[k],P=$("nvPanel");P.textContent="";
   var lay=layOf(rd,k),n=lapsOf(rd,k);
   P.appendChild(el("h3","","Round "+(ri+1)+" · "+rd.track+(lay?" · "+lay:"")+" · "+KNAME[k]));
   P.appendChild(el("p","meta",rd.country+(n?" · "+n+" laps":"")+(rd.conditions?" · "+rd.conditions:"")));
   var ch=el("div","chips");
-  if(r.pole)ch.appendChild(el("span","chip","Pole: "+r.pole));
+  if(r.pole)ch.appendChild(el("span","chip","Pole: "+r.pole+(k==="sprint"&&PP>0?" (+"+PP+" pt)":"")));
   if(r.fl)ch.appendChild(el("span","chip fl","Fastest lap: "+r.fl.driver+" · "+r.fl.time));
   P.appendChild(ch);
   var w=el("div","scroll"),t=el("table"),hh=el("tr");
@@ -266,12 +319,14 @@ function show(ri,k){
     var tr=el("tr",rc(i));
     tr.appendChild(el("td","pos",i+1));tr.appendChild(el("td","",x[0]));tr.appendChild(el("td","",T[x[0]].team));
     var g=el("td","",x[1]);
-    if(x[1]===1||r.pole===x[0])g.appendChild(el("span","badge pole","POLE"));
+    var isPole=(k==="sprint")?(r.pole===x[0]):(x[1]===1||r.pole===x[0]);
+    if(isPole)g.appendChild(el("span","badge pole","POLE"));
     tr.appendChild(g);
     var isFl=r.fl&&r.fl.driver===x[0],f=el("td",isFl?"best":"",x[2]||"-");
     if(isFl)f.appendChild(el("span","badge fl","FL"));tr.appendChild(f);
     tr.appendChild(el("td","",x[3]));
-    tr.appendChild(el("td","pts",basePts(k,i,x)+(isFl?bonus:0)));
+    var pb=(k==="sprint"&&r.pole===x[0])?PP:0;
+    tr.appendChild(el("td","pts",basePts(k,i,x)+(isFl?bonus:0)+pb));
     t.appendChild(tr)});
   w.appendChild(t);P.appendChild(w)}
 function render(){
@@ -281,7 +336,7 @@ function render(){
     b.addEventListener("click",function(){
       cur.ri=ri;if(!has(rd[cur.k]))cur.k=has(rd.feature)?"feature":"sprint";render()});
     tabs.appendChild(b)});
-  KINDS.forEach(function(k){
+  SUBS.forEach(function(k){
     if(!has(L.rounds[cur.ri][k]))return;
     var b=el("button",k===cur.k?"active":"",KNAME[k]);b.type="button";
     b.addEventListener("click",function(){cur.k=k;render()});
