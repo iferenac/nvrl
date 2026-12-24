@@ -236,7 +236,7 @@ $("nvTag").textContent=L.name+" · "+L.season;
 $("nvTitle").textContent=L.shortName;
 $("nvIntro").textContent=L.intro;
 $("nvJoin").textContent=L.joinText;
-$("nvFoot").textContent="© "+new Date().getFullYear()+" "+L.name+" ("+L.shortName+")";
+$("nvFoot").textContent="© "+new Date().getFullYear()+" "+L.name;
 [[tab.length,"Drivers"],[doneRounds.length+" / "+L.rounds.length,"Rounds Complete"],[L.raceDay,L.raceTime]].forEach(function(s){
   var d=el("div","stat");d.appendChild(el("b","",s[0]));d.appendChild(el("span","",s[1]));$("nvStats").appendChild(d)});
 var noteTxt=[];
