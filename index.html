@@ -344,6 +344,56 @@ function render(){
   show(cur.ri,cur.k)}
 if(!doneRounds.length){$("nvPanel").appendChild(el("p","meta","No races completed yet. Results will appear here after Round 1."))}
 else{cur.ri=doneRounds[doneRounds.length-1];cur.k=has(L.rounds[cur.ri].feature)?"feature":"sprint";render()}
+/* ===== DISCORD RECAP ADD-ON =====
+   Paste inside your <script>, on the line just ABOVE the final  })();  */
+(function(){
+  if(!doneRounds.length)return;   /* appears once a round has results */
+
+  var box=el("details");box.style.cssText="padding:20px 5%;color:#9a9a9a";
+  box.appendChild(el("summary","","League admin: post recap to Discord"));
+  function add(node,css){node.style.cssText="display:block;width:100%;margin-top:10px;padding:10px;background:#181818;color:#f2f2f2;border:1px solid #262626;border-radius:4px;"+(css||"");box.appendChild(node);return node}
+
+  var pick=add(el("select"));
+  doneRounds.forEach(function(ri){var o=el("option","","Round "+(ri+1)+": "+L.rounds[ri].track);o.value=ri;pick.appendChild(o)});
+  pick.value=doneRounds[doneRounds.length-1];
+  var text=add(el("textarea"),"height:260px;");
+  var url=add(el("input"));url.type="password";url.placeholder="Paste Discord webhook URL (not saved)";
+  var btn=add(el("button","","Post to Discord"),"background:#b89e5a;color:#000;font-weight:bold;cursor:pointer;");btn.type="button";
+  var msg=add(el("div"));
+
+  function esc(s){return String(s).replace(/([_*~`|\\])/g,"\\$1")}
+
+  function draft(){
+    var ri=Number(pick.value),rd=L.rounds[ri];
+    var out=["**"+L.season+", Round "+(ri+1)+": "+rd.track+"**"];
+    KINDS.forEach(function(k){
+      var r=rd[k];if(!has(r))return;
+      out.push("","__"+KNAME[k]+"__");
+      r.results.slice(0,3).forEach(function(x,i){out.push(["🥇","🥈","🥉"][i]+" "+esc(x[0]))});
+      if(r.fl)out.push("⏱️ Fastest lap: "+esc(r.fl.driver)+" ("+r.fl.time+")");
+      var best=null,gain=0;
+      r.results.forEach(function(x,i){
+        if(typeof x[1]==="number"&&String(x[3]).toUpperCase()!=="DNF"&&x[1]-(i+1)>gain){gain=x[1]-(i+1);best=x[0]}});
+      if(best)out.push("🚀 Biggest climber: "+esc(best)+" (+"+gain+")");
+    });
+    out.push("","__Championship top 5 (current)__");
+    tab.slice(0,5).forEach(function(t,i){out.push((i+1)+". "+esc(t.name)+": "+t.pts+" pts")});
+    text.value=out.join("\n");
+  }
+  pick.addEventListener("change",draft);draft();
+
+  btn.addEventListener("click",function(){
+    var u=url.value.trim();
+    if(u.indexOf("https://discord.com/api/webhooks/")!==0){msg.textContent="Paste a webhook URL that starts with https://discord.com/api/webhooks/";return}
+    if(text.value.length>2000){msg.textContent="Too long for Discord. Trim to 2,000 characters.";return}
+    btn.disabled=true;msg.textContent="Posting…";
+    fetch(u,{method:"POST",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({content:text.value,allowed_mentions:{parse:[]}})})
+    .then(function(res){if(!res.ok)throw new Error("Discord returned "+res.status);msg.textContent="Posted to Discord."})
+    .catch(function(e){msg.textContent="Not posted: "+e.message})
+    .then(function(){btn.disabled=false});
+  });
+  $("nvrl").appendChild(box);
 })();
 </script>
 </div>
